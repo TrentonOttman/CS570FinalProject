@@ -3,11 +3,11 @@ Adversarial Input Discovery via Cross-Entropy Method (CEM)
 ==========================================================
 Usage
 -----
-  python main_fixed.py                           # run both algorithms
-  python main_fixed.py --algo bf                 # Bellman-Ford only
-  python main_fixed.py --algo dijk               # Dijkstra only
-  python main_fixed.py --vertices 8 --pop 100    # larger graphs
-  python main_fixed.py --save results.json       # also write JSON
+  python main.py                           # run both algorithms
+  python main.py --algo bf                 # Bellman-Ford only
+  python main.py --algo dijk               # Dijkstra only
+  python main.py --vertices 8 --pop 100    # larger graphs
+  python main.py --save results.json       # also write JSON
 
 More flags can be found at the bottom of this file.
 """

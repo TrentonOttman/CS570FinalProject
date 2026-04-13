@@ -8,6 +8,8 @@ Usage
   python main_fixed.py --algo dijk               # Dijkstra only
   python main_fixed.py --vertices 8 --pop 100    # larger graphs
   python main_fixed.py --save results.json       # also write JSON
+
+More flags can be found at the bottom of this file.
 """
 
 from __future__ import annotations

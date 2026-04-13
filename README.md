@@ -3,21 +3,21 @@
 Automatically finds worst-case inputs for classical graph algorithms using the Cross-Entropy Method (CEM). Rather than constructing adversarial graphs by hand, this project reformulates worst-case discovery as an optimization problem and searches the space of weighted directed graphs to maximize each algorithm's cost metric.
 
 **Algorithms targeted:**
-- **Bellman-Ford** — maximizes relaxation passes (worst case: V-1 passes, one new node settled per pass)
-- **Dijkstra** — maximizes stale heap pops (worst case: (V-1)(V-2)/2 wasted pops)
+- **Bellman-Ford** : maximizes relaxation passes (worst case: V-1 passes, one new node settled per pass)
+- **Dijkstra** : maximizes stale heap pops (worst case: (V-1)(V-2)/2 wasted pops)
 
 ## How it works
 
 Each graph is encoded as a continuous parameter vector `theta` with three components per directed pair `(u, v)`:
-- **Presence logit** — sigmoid-transformed to decide whether the edge is included
-- **Weight value** — encoded via a potential function (Bellman-Ford) or sigmoid (Dijkstra)
-- **Ordering key** — controls edge presentation order for Bellman-Ford, letting CEM learn the reverse-chain structure that forces one relaxation per pass
+- **Presence logit** : sigmoid-transformed to decide whether the edge is included
+- **Weight value** : encoded via a potential function (Bellman-Ford) or sigmoid (Dijkstra)
+- **Ordering key** : controls edge presentation order for Bellman-Ford, letting CEM learn the reverse-chain structure that forces one relaxation per pass
 
 CEM maintains a Gaussian distribution over `theta` vectors and iteratively refines it:
 1. Sample a population of candidate graphs
 2. Score each graph by running the target algorithm and measuring its cost metric
 3. Keep the top 20% (elites) and refit the distribution to their parameters
-4. Repeat — with a plateau restart that re-injects noise if the best score stagnates
+4. Repeat with a plateau restart that re-injects noise if the best score stagnates
 
 **Fitness functions:**
 
@@ -26,13 +26,13 @@ CEM maintains a Gaussian distribution over `theta` vectors and iteratively refin
 | Bellman-Ford | `active_passes + 0.5 * chain_bonus` |
 | Dijkstra | `stale_pops + 0.5 * density_bonus` |
 
-The chain bonus rewards passes with exactly one relaxation — the signature of the ideal reverse-chain worst case. The density bonus encourages CEM to explore denser graphs where the stale-pop ceiling is higher.
+The chain bonus rewards passes with exactly one relaxation, the signature of the ideal reverse-chain worst case. The density bonus encourages CEM to explore denser graphs where the stale-pop ceiling is higher.
 
 ## Results
 
 On an 8-vertex graph, CEM reliably finds:
-- **Bellman-Ford**: pass counts `[1, 1, 1, 1, 1, 1, 1]` — 100% of the V-1 worst case
-- **Dijkstra**: 21 stale pops — 100% of the (V-1)(V-2)/2 true maximum
+- **Bellman-Ford**: pass counts `[1, 1, 1, 1, 1, 1, 1]` 100% of the V-1 worst case
+- **Dijkstra**: 21 stale pops 100% of the (V-1)(V-2)/2 true maximum
 
 ## Requirements
 
@@ -129,5 +129,5 @@ A plot is also saved to `results.png` showing convergence curves for CEM vs rand
 ## Notes
 
 - Population size (`--pop`) should be at least 10 for stable CEM std estimates. For graphs with 8+ vertices, `--pop 150 --iterations 300` is recommended.
-- Bellman-Ford uses a potential-based weight encoding that guarantees no negative cycles by construction — no rejection sampling needed.
+- Bellman-Ford uses a potential-based weight encoding that guarantees no negative cycles by construction, no rejection sampling needed.
 - The plateau restart fires at most once per `--plateau-window` iterations to prevent compounding std inflation.
